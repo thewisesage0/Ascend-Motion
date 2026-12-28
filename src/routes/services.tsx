@@ -17,10 +17,10 @@ export const Route = createFileRoute("/services")({
 });
 
 const services = [
-  { icon: Clapperboard, title: "Commercial Ads", desc: "Cinematic advertisements that promote products, services and brands.", video: VIDEO_URLS.cocaColaRealMagic },
-  { icon: Package, title: "Product Videos", desc: "High-quality product showcases that generate interest and communicate product value.", video: VIDEO_URLS.ascendTraceExplainer },
-  { icon: Film, title: "Brand Films", desc: "Story-driven videos that communicate a brand's identity and vision.", video: VIDEO_URLS.pollutionDocumentary },
-  { icon: Smartphone, title: "Social Content", desc: "Short, engaging promotional videos optimised for social media.", video: VIDEO_URLS.goodNovelReaderPromo },
+  { icon: Clapperboard, title: "Commercial Ads", desc: "Cinematic advertisements that promote products, services and brands.", video: VIDEO_URLS.cocaColaRealMagic, concept: true },
+  { icon: Package, title: "Product Videos", desc: "High-quality product showcases that generate interest and communicate product value.", video: VIDEO_URLS.ascendTraceExplainer, concept: false },
+  { icon: Film, title: "Brand Films", desc: "Story-driven videos that communicate a brand's identity and vision.", video: VIDEO_URLS.pollutionDocumentary, concept: false },
+  { icon: Smartphone, title: "Social Content", desc: "Short, engaging promotional videos optimised for social media.", video: VIDEO_URLS.goodNovelReaderPromo, concept: false },
 ];
 
 const steps = [
@@ -33,8 +33,13 @@ export function ServiceCard({ s }: { s: (typeof services)[number] }) {
   const Icon = s.icon;
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-soft transition-transform hover:-translate-y-1">
-      <div className="aspect-[4/3] overflow-hidden bg-foreground">
+      <div className="relative aspect-[4/3] overflow-hidden bg-foreground">
         <InlineVideo src={s.video} title={`${s.title} example`} />
+        {s.concept && (
+          <span className="absolute left-3 top-3 rounded-full bg-foreground px-3 py-1 text-sm font-semibold text-background">
+            Concept
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-4 md:p-6">
         <Icon className="h-6 w-6" />

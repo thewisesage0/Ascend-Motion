@@ -34,7 +34,14 @@ function ProjectPage() {
         <VideoPlayer key={project.slug} title={`${project.client} ${project.title}`} src={project.video} className="mt-6 aspect-video" />
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.6fr_1fr]">
           <div>
-            <p className="eyebrow">{project.kind}</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="eyebrow">{project.kind}</p>
+              {project.concept && (
+                <span className="rounded-full bg-foreground px-3 py-1 text-sm font-semibold text-background">
+                  Concept
+                </span>
+              )}
+            </div>
             <h1 className="mt-3 text-5xl font-extrabold md:text-7xl">{project.client} <span className="font-editorial block">{project.title}</span></h1>
             <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{project.description}</p>
           </div>

@@ -13,6 +13,8 @@ export type Project = {
   description: string;
   year: string;
   duration?: string;
+  /** Self-initiated work, not commissioned by the brand shown. Adds a "Concept" tag. */
+  concept?: boolean;
   video: string;
   highlights: string[];
 };
@@ -63,6 +65,7 @@ export const projects: Project[] = [
     client: "Coca-Cola",
     title: "Real Magic Product Spot",
     kind: "Product Commercial",
+    concept: true,
     categories: ["Commercials", "Product Ads"],
     description:
       "A product spot featuring a Coca-Cola Original Taste bottle, a vivid red backdrop, and Real Magic campaign typography. The edit puts the product and campaign identity at the centre of the visual treatment.",

@@ -22,6 +22,11 @@ export function PortfolioCard({ project }: { project: Project }) {
           </div>
         )}
 
+        {project.concept && (
+          <span className="absolute left-4 top-4 rounded-full bg-foreground px-3 py-1 text-sm font-semibold text-background">
+            Concept
+          </span>
+        )}
         <span className="absolute bottom-4 left-4 flex h-10 w-10 items-center justify-center rounded-full bg-background text-foreground shadow-soft transition-transform group-hover:scale-110">
           {hasVideo ? <Play className="ml-0.5 h-4 w-4 fill-current" /> : <ArrowUpRight className="h-4 w-4" />}
         </span>
